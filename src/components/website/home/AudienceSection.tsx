@@ -15,7 +15,7 @@ export function AudienceSection() {
   return (
     <section className="py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="Who Gradvane Global is for" align="center">
+        <SectionHeading title="Who Gradvane Global is meant for" align="center">
           <p>{audienceIntro}</p>
         </SectionHeading>
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
