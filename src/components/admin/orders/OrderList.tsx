@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/ui/Card";
+import { ArrowRight } from "@/components/ui/Icons";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { cn, formatDate, formatPrice, fullName } from "@/lib/utils";
 import type { OrderKind, OrderRow, OrderStatus, Paginated } from "@/types/admin";
@@ -18,6 +20,7 @@ const tabs: Array<{ value: OrderStatus | ""; label: string }> = [
 ];
 
 export function OrderList() {
+  const router = useRouter();
   const [status, setStatus] = useState<OrderStatus | "">("");
   const [kind, setKind] = useState<OrderKind | "">("");
   const [search, setSearch] = useState("");
@@ -99,20 +102,34 @@ export function OrderList() {
                   <Th>Amount</Th>
                   <Th>Status</Th>
                   <Th>Date</Th>
+                  <Th>
+                    <span className="sr-only">Details</span>
+                  </Th>
                 </tr>
               </thead>
               <tbody className={loading ? "opacity-50" : undefined}>
                 {data.items.length === 0 && (
                   <tr>
-                    <Td colSpan={6} className="py-10 text-center text-muted">
+                    <Td colSpan={7} className="py-10 text-center text-muted">
                       {status || kind || debounced ? "No orders match these filters." : "No orders yet. They appear here once checkout is live."}
                     </Td>
                   </tr>
                 )}
                 {data.items.map((order) => (
-                  <tr key={order.id} className="hover:bg-canvas">
+                  // The whole row opens the order; the links inside (reference, buyer, View) work too.
+                  <tr
+                    key={order.id}
+                    onClick={(e) => {
+                      if ((e.target as HTMLElement).closest("a")) return;
+                      router.push(`/admin/orders/${order.id}`);
+                    }}
+                    className="cursor-pointer hover:bg-canvas"
+                  >
                     <Td>
-                      <Link href={`/admin/orders/${order.id}`} className="font-mono text-xs hover:text-brand">
+                      <Link
+                        href={`/admin/orders/${order.id}`}
+                        className="font-mono text-xs text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                      >
                         {order.reference}
                       </Link>
                     </Td>
@@ -137,6 +154,14 @@ export function OrderList() {
                     <Td>{formatPrice(order.amount)}</Td>
                     <Td><OrderStatusBadge status={order.status} /></Td>
                     <Td className="text-muted">{formatDate(order.createdAt)}</Td>
+                    <Td>
+                      <Link
+                        href={`/admin/orders/${order.id}`}
+                        className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium text-brand hover:underline"
+                      >
+                        View <ArrowRight className="size-3.5" />
+                      </Link>
+                    </Td>
                   </tr>
                 ))}
               </tbody>
