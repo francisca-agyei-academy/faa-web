@@ -251,7 +251,11 @@ function SlotRow({
                   )}
                 </div>
               </div>
-              <p className="mt-1.5 text-ink/90">“{b.topic}”</p>
+              {b.topic ? (
+                <p className="mt-1.5 text-ink/90">“{b.topic}”</p>
+              ) : (
+                <p className="mt-1.5 text-subtle italic">No topic given</p>
+              )}
               {b.order && (
                 <p className="mt-1.5 text-xs text-subtle">
                   {b.order.amount > 0 ? formatPrice(b.order.amount) : "Free"} · {b.order.reference}

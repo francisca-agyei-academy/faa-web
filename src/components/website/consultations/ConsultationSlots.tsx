@@ -166,15 +166,14 @@ function BookingForm({ slot, onTaken }: { slot: ConsultationSlot; onTaken: () =>
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
       {summary}
       <Textarea
-        label="What would you like to discuss?"
+        label="What would you like to discuss? (optional)"
         value={topic}
         onChange={(e) => setTopic(e.target.value)}
         rows={5}
         maxLength={2000}
         placeholder="e.g. I'm applying for funded PhDs in the UK and would like feedback on my research proposal and supervisor emails."
-        hint="This helps us prepare, so you get the most from the call."
+        hint="Sharing your goals or documents you'd like reviewed helps us prepare, so you get more from the call."
         error={fieldError}
-        required
       />
       {error && <Alert tone="error">{error}</Alert>}
       <div className="flex flex-col-reverse gap-2 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">

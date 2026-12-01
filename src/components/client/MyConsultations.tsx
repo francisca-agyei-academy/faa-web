@@ -85,7 +85,7 @@ function BookingCard({ booking, now, compact = false }: { booking: MyBooking; no
           <p className="mt-1 text-sm text-muted">
             {slot.title} · {slot.durationMinutes} minutes
           </p>
-          {!compact && <p className="mt-3 text-sm text-ink/90">“{booking.topic}”</p>}
+          {!compact && booking.topic && <p className="mt-3 text-sm text-ink/90">“{booking.topic}”</p>}
         </div>
         {booking.status === "CANCELLED" && (
           <span className="rounded-full bg-canvas px-2.5 py-0.5 text-xs font-medium text-muted">Cancelled</span>
