@@ -105,13 +105,35 @@ export interface StudentDetail extends Omit<StudentRow, "purchases"> {
   }>;
 }
 
-export interface OrderRow extends OrderSummary {
+/** What an order paid for. */
+export type OrderKind = "module" | "course" | "consultation";
+
+interface OrderItem {
+  kind: OrderKind;
+  module: { id: string; title: string } | null;
+  course: { id: string; title: string } | null;
+}
+
+export interface OrderRow extends OrderSummary, OrderItem {
   userId: string;
   user: PersonRef | null;
   purchases: number;
+  consultation: {
+    id: string;
+    status: string;
+    slot: { title: string; startsAt: string; durationMinutes: number } | null;
+  } | null;
 }
 
-export interface OrderDetail extends OrderSummary {
+export interface OrderDetail extends OrderSummary, OrderItem {
+  consultation: {
+    id: string;
+    status: string;
+    topic: string;
+    confirmedAt: string | null;
+    cancelledAt: string | null;
+    slot: { id: string; title: string; startsAt: string; durationMinutes: number; meetingUrl: string | null } | null;
+  } | null;
   userId: string;
   user: (PersonRef & { phone: string | null }) | null;
   purchases: Array<{

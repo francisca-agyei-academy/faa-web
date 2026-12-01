@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { PageHeader } from "@/components/ui/Card";
 import { useApiQuery } from "@/hooks/useApiQuery";
 import { cn, formatDate, formatPrice, fullName } from "@/lib/utils";
-import type { OrderRow, OrderStatus, Paginated } from "@/types/admin";
-import { OrderStatusBadge, Pagination, QueryBoundary, Table, Td, Th } from "../ui";
+import type { OrderKind, OrderRow, OrderStatus, Paginated } from "@/types/admin";
+import { OrderStatusBadge, Pagination, QueryBoundary, Select, Table, Td, Th } from "../ui";
+import { OrderItemSummary } from "./OrderItem";
 
 const tabs: Array<{ value: OrderStatus | ""; label: string }> = [
   { value: "", label: "All" },
@@ -18,6 +19,7 @@ const tabs: Array<{ value: OrderStatus | ""; label: string }> = [
 
 export function OrderList() {
   const [status, setStatus] = useState<OrderStatus | "">("");
+  const [kind, setKind] = useState<OrderKind | "">("");
   const [search, setSearch] = useState("");
   const [debounced, setDebounced] = useState("");
   const [page, setPage] = useState(1);
@@ -29,6 +31,7 @@ export function OrderList() {
 
   const params = new URLSearchParams({ page: String(page), pageSize: "20" });
   if (status) params.set("status", status);
+  if (kind) params.set("type", kind);
   if (debounced) params.set("search", debounced);
   const { data, loading, error, reload } = useApiQuery<Paginated<OrderRow>>(`/admin/orders?${params}`);
 
@@ -56,6 +59,21 @@ export function OrderList() {
             </button>
           ))}
         </div>
+        <div className="w-44">
+          <Select
+            aria-label="Order type"
+            value={kind}
+            onChange={(e) => {
+              setKind(e.target.value as OrderKind | "");
+              setPage(1);
+            }}
+          >
+            <option value="">All types</option>
+            <option value="module">Modules</option>
+            <option value="course">Full courses</option>
+            <option value="consultation">Consultations</option>
+          </Select>
+        </div>
         <input
           type="search"
           value={search}
@@ -77,7 +95,7 @@ export function OrderList() {
                 <tr>
                   <Th>Reference</Th>
                   <Th>Buyer</Th>
-                  <Th>Modules</Th>
+                  <Th>Item</Th>
                   <Th>Amount</Th>
                   <Th>Status</Th>
                   <Th>Date</Th>
@@ -87,7 +105,7 @@ export function OrderList() {
                 {data.items.length === 0 && (
                   <tr>
                     <Td colSpan={6} className="py-10 text-center text-muted">
-                      No orders yet. They appear here once checkout is live.
+                      {status || kind || debounced ? "No orders match these filters." : "No orders yet. They appear here once checkout is live."}
                     </Td>
                   </tr>
                 )}
@@ -108,7 +126,14 @@ export function OrderList() {
                         <span className="text-subtle">Deleted user</span>
                       )}
                     </Td>
-                    <Td>{order.purchases}</Td>
+                    <Td>
+                      <OrderItemSummary
+                        kind={order.kind}
+                        module={order.module}
+                        course={order.course}
+                        consultation={order.consultation}
+                      />
+                    </Td>
                     <Td>{formatPrice(order.amount)}</Td>
                     <Td><OrderStatusBadge status={order.status} /></Td>
                     <Td className="text-muted">{formatDate(order.createdAt)}</Td>
