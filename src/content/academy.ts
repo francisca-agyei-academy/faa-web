@@ -56,7 +56,7 @@ export const disclaimer = [
   "We do not guarantee scholarships, admissions or visas.",
   "We clearly distinguish personal experience from official university and government requirements.",
   "We only use official sources when teaching, and these rules, such as immigration rules, can change over time.",
-  "For our premium package, we protect student application documents and personal information.",
+  "We protect the application documents and personal information you share with us, including in consultations.",
 ];
 
 export const toolkit = [

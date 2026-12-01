@@ -84,18 +84,6 @@ export default async function CoursesPage() {
               <CourseCard course={course} />
             </Reveal>
           ))}
-          <Reveal delay={240} className="flex">
-            <article className="flex w-full flex-col justify-between rounded-2xl border border-dashed border-accent/50 bg-accent-soft p-7">
-              <div>
-                <h3 className="font-display text-xl font-semibold text-ink">Premium class</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  One-to-one premium support is in development. Application documents and personal information shared
-                  in the premium package will be kept protected.
-                </p>
-              </div>
-              <p className="mt-6 text-sm font-medium text-accent-strong">In development</p>
-            </article>
-          </Reveal>
         </div>
       </section>
     </>

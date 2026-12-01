@@ -23,7 +23,7 @@ export const privacySections: LegalSection[] = [
       "Your password, which we store only in a scrambled (hashed) form that we cannot read.",
       "Purchase records: the modules you buy, the amount, the date, the payment reference and when your access ends.",
       "Technical information: your IP address and basic request details, used to keep the site secure and to stop abuse such as repeated login attempts.",
-      "Anything you send us, such as emails or, for premium services, application documents you share for review.",
+      "Anything you send us, such as emails, what you tell us when booking a consultation, or application documents you share for review.",
     ],
     after: [
       "Payments are handled by our payment provider, Paystack. We never receive or store your full card or mobile money details.",
