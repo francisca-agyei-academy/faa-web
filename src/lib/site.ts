@@ -18,15 +18,17 @@ export const legalNav = [
 export const websiteNav = [
   { href: "/courses", label: "Courses" },
   { href: "/toolkit", label: "Student Toolkit" },
+  { href: "/consultations", label: "Consultations" },
   { href: "/#about", label: "About us" },
 ];
 
 /** Icon names map to components in the dashboard sidebar. */
-export type NavIcon = "home" | "book" | "layers" | "users" | "receipt" | "settings" | "globe";
+export type NavIcon = "home" | "book" | "layers" | "users" | "receipt" | "settings" | "globe" | "calendar";
 
 export const studentNav: { href: string; label: string; icon: NavIcon }[] = [
   { href: "/dashboard", label: "Overview", icon: "home" },
   { href: "/my-courses", label: "My courses", icon: "book" },
+  { href: "/my-consultations", label: "Consultations", icon: "calendar" },
   { href: "/courses", label: "Browse courses", icon: "globe" },
   { href: "/account", label: "Account settings", icon: "settings" },
 ];
@@ -36,4 +38,5 @@ export const adminNav: { href: string; label: string; icon: NavIcon }[] = [
   { href: "/admin/courses", label: "Courses", icon: "layers" },
   { href: "/admin/students", label: "Students", icon: "users" },
   { href: "/admin/orders", label: "Orders", icon: "receipt" },
+  { href: "/admin/consultations", label: "Consultations", icon: "calendar" },
 ];

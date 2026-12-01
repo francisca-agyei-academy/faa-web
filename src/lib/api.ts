@@ -30,8 +30,12 @@ export class ApiError extends Error {
 export interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
-  /** Send the access token, refreshing it first if needed. Defaults to true. */
-  auth?: boolean;
+  /**
+   * true (default): send the access token, refreshing it first if needed; fails when logged out.
+   * false: never send it. "optional": send it when logged in, otherwise call without (public pages
+   * that show a little more to a logged-in visitor).
+   */
+  auth?: boolean | "optional";
   signal?: AbortSignal;
 }
 
@@ -108,6 +112,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
 
   let token = getAccessToken();
   if (!token) token = (await refreshSession())?.accessToken ?? null;
+  if (!token && options.auth === "optional") return send<T>(path, options, null);
   if (!token) throw new ApiError(401, "SESSION_EXPIRED", "Please log in to continue.");
 
   try {

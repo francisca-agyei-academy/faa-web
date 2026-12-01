@@ -9,12 +9,15 @@ import { Card } from "@/components/ui/Card";
 import { Check, Clock } from "@/components/ui/Icons";
 import { PageSpinner } from "@/components/ui/Spinner";
 import { api, ApiError } from "@/lib/api";
+import { formatWhen } from "@/lib/consultations";
 
 interface VerifyResponse {
   status: "SUCCESS" | "PENDING" | "FAILED";
   module: { id: string; title: string; course: { slug: string; title: string } | null } | null;
   /** Set for a full-course purchase instead of `module`. */
   course?: { slug: string; title: string } | null;
+  /** Set when the payment was for a consultation booking. */
+  consultation?: { status: string; title: string; startsAt: string; durationMinutes: number } | null;
 }
 
 type State = { kind: "checking" } | { kind: "done"; result: VerifyResponse } | { kind: "error"; message: string };
@@ -42,7 +45,13 @@ export function CheckoutResult() {
             if (cancelled) return;
             setState({ kind: "done", result });
             if (result.status === "SUCCESS") {
-              toast.success(result.course ? "Payment confirmed. The whole course is unlocked!" : "Payment confirmed. Your module is unlocked!");
+              toast.success(
+                result.consultation
+                  ? "Payment confirmed. Your consultation is booked!"
+                  : result.course
+                    ? "Payment confirmed. The whole course is unlocked!"
+                    : "Payment confirmed. Your module is unlocked!",
+              );
             }
             if (result.status === "FAILED") toast.error("The payment didn't go through.");
             return;
@@ -67,7 +76,7 @@ export function CheckoutResult() {
       <Card className="mx-auto max-w-lg text-center">
         <h1 className="font-display text-xl font-semibold text-ink">We couldn&apos;t confirm this payment</h1>
         <p className="mt-2 text-sm text-muted">{state.message}</p>
-        <p className="mt-2 text-sm text-muted">If you were charged, your module unlocks automatically within a few minutes.</p>
+        <p className="mt-2 text-sm text-muted">If you were charged, your purchase is confirmed automatically within a few minutes.</p>
         <ButtonLink href="/my-courses" className="mt-6">
           Go to My courses
         </ButtonLink>
@@ -75,7 +84,36 @@ export function CheckoutResult() {
     );
   }
 
-  const { status, module, course } = state.result;
+  const { status, module, course, consultation } = state.result;
+
+  if (status === "SUCCESS" && consultation) {
+    const booked = consultation.status === "CONFIRMED";
+    return (
+      <Card className="mx-auto max-w-lg text-center">
+        <span
+          className={`mx-auto flex size-14 items-center justify-center rounded-full ${booked ? "bg-success-soft text-success" : "bg-warning-soft text-warning"}`}
+        >
+          {booked ? <Check className="size-7" /> : <Clock className="size-7" />}
+        </span>
+        <h1 className="mt-5 font-display text-2xl font-semibold text-ink">
+          {booked ? "Your consultation is booked" : "Payment received"}
+        </h1>
+        <p className="mt-2 text-sm text-muted">
+          {booked ? (
+            <>
+              <strong className="text-ink">{consultation.title}</strong>,{" "}
+              {formatWhen(consultation.startsAt, consultation.durationMinutes)}. We&apos;ve emailed you the details.
+            </>
+          ) : (
+            "Your payment came through just after this time was taken. We'll contact you to arrange a new time or a refund."
+          )}
+        </p>
+        <ButtonLink href="/my-consultations" className="mt-6">
+          My consultations
+        </ButtonLink>
+      </Card>
+    );
+  }
   const slug = course?.slug ?? module?.course?.slug;
   const courseHref = slug ? `/courses/${slug}` : "/courses";
 

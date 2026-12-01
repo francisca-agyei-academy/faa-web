@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
 // and the dashboard and admin layouts confirm the session before showing anything.
 const SESSION_HINT_COOKIE = "faa_session";
 
-const PROTECTED = ["/dashboard", "/my-courses", "/course", "/checkout", "/account", "/admin"];
+const PROTECTED = ["/dashboard", "/my-courses", "/my-consultations", "/course", "/checkout", "/account", "/admin"];
 const GUEST_ONLY = ["/login", "/register"];
 
 const matches = (pathname: string, prefixes: string[]) =>
@@ -36,6 +36,7 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/my-courses/:path*",
+    "/my-consultations/:path*",
     "/course/:path*",
     "/checkout/:path*",
     "/account/:path*",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentType, SVGProps } from "react";
 import { useLogout } from "@/components/AccountMenu";
-import { Book, Close, Globe, Home, Layers, LogOut, Receipt, Settings, Users } from "@/components/ui/Icons";
+import { Book, Close, Globe, Home, Layers, LogOut, Receipt, Settings, Users, Calendar } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import type { NavIcon } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -23,6 +23,7 @@ const icons: Record<NavIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
   receipt: Receipt,
   settings: Settings,
   globe: Globe,
+  calendar: Calendar,
 };
 
 /**

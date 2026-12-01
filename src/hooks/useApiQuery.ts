@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { api, ApiError } from "@/lib/api";
+import { api, ApiError, type RequestOptions } from "@/lib/api";
 
 interface QueryState<T> {
   /** The path this data belongs to; a different path means "loading". */
@@ -14,14 +14,14 @@ interface QueryState<T> {
  * Loads an authenticated API path and reloads whenever the path changes.
  * Pass null to skip. `setData` updates the cached result after a mutation.
  */
-export function useApiQuery<T>(path: string | null) {
+export function useApiQuery<T>(path: string | null, { auth = true }: Pick<RequestOptions, "auth"> = {}) {
   const [state, setState] = useState<QueryState<T>>({ path: null, data: null, error: null });
   const [version, setVersion] = useState(0);
 
   useEffect(() => {
     if (!path) return;
     let cancelled = false;
-    api<T>(path)
+    api<T>(path, { auth })
       .then((data) => !cancelled && setState({ path, data, error: null }))
       .catch((err: unknown) => {
         if (cancelled) return;
@@ -31,7 +31,7 @@ export function useApiQuery<T>(path: string | null) {
     return () => {
       cancelled = true;
     };
-  }, [path, version]);
+  }, [path, version, auth]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
   const setData = useCallback((data: T) => setState((s) => ({ ...s, data })), []);
