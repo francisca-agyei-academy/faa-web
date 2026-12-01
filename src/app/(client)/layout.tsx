@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AuthGuard } from "@/components/AuthGuard";
 import { DashboardShell } from "@/components/client/DashboardShell";
+import { HelpCard } from "@/components/client/HelpCard";
 import { PageSpinner } from "@/components/ui/Spinner";
 import { studentNav } from "@/lib/site";
 
@@ -10,7 +11,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   return (
     <Suspense fallback={<PageSpinner />}>
       <AuthGuard>
-        <DashboardShell nav={studentNav} homeHref="/dashboard">
+        <DashboardShell nav={studentNav} homeHref="/dashboard" sidebarFooter={<HelpCard />}>
           {children}
         </DashboardShell>
       </AuthGuard>

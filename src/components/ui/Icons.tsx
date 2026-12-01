@@ -84,6 +84,26 @@ export const Globe = (p: IconProps) => (
   </svg>
 );
 
+export const Mail = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+  </svg>
+);
+
+export const Phone = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M5 4h3.5l1.5 4.5-2.25 1.5a11 11 0 0 0 6.25 6.25l1.5-2.25L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z" />
+  </svg>
+);
+
+export const Chat = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M4 19.5 5.3 16A8 8 0 1 1 8 18.7Z" />
+    <path d="M9 10.5h6M9 13.5h4" />
+  </svg>
+);
+
 export const Calendar = (p: IconProps) => (
   <svg {...base} {...p}>
     <rect x="3.5" y="5" width="17" height="15.5" rx="2" />

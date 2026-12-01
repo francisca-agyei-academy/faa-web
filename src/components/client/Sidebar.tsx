@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ComponentType, SVGProps } from "react";
+import type { ComponentType, ReactNode, SVGProps } from "react";
 import { useLogout } from "@/components/AccountMenu";
 import { Book, Close, Globe, Home, Layers, LogOut, Receipt, Settings, Users, Calendar } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
@@ -36,6 +36,7 @@ export function Sidebar({
   badge,
   open,
   onClose,
+  footer,
 }: {
   items: NavItem[];
   homeHref: string;
@@ -43,6 +44,8 @@ export function Sidebar({
   /** Mobile drawer state; ignored on desktop, where the sidebar is always shown. */
   open: boolean;
   onClose: () => void;
+  /** Shown above Log out, e.g. the student's "Need help?" box. */
+  footer?: ReactNode;
 }) {
   const pathname = usePathname();
   const logout = useLogout({ redirectTo: "/login" });
@@ -114,6 +117,7 @@ export function Sidebar({
           </ul>
         </nav>
 
+        {footer}
         <div className="shrink-0 border-t border-line p-3">
           <button
             type="button"

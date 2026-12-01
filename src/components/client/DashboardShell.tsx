@@ -29,6 +29,7 @@ export function DashboardShell({
   homeHref,
   badge,
   showVerifyBanner = true,
+  sidebarFooter,
   children,
 }: {
   nav: NavItem[];
@@ -36,6 +37,8 @@ export function DashboardShell({
   badge?: string;
   /** The "confirm your email to buy modules" banner; pointless in the admin panel. */
   showVerifyBanner?: boolean;
+  /** Extra content at the bottom of the sidebar, above Log out. */
+  sidebarFooter?: ReactNode;
   children: ReactNode;
 }) {
   const { user } = useAuth();
@@ -43,7 +46,14 @@ export function DashboardShell({
 
   return (
     <div className="flex flex-1 flex-col">
-      <Sidebar items={nav} homeHref={homeHref} badge={badge} open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Sidebar
+        items={nav}
+        homeHref={homeHref}
+        badge={badge}
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        footer={sidebarFooter}
+      />
       <div className="flex min-w-0 flex-1 flex-col md:pl-68">
         <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-surface/90 px-4 backdrop-blur sm:px-8">
           <button
