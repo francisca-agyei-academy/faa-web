@@ -48,6 +48,9 @@ export function StudentDetail() {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [addingPurchase, setAddingPurchase] = useState(false);
+  const [removing, setRemoving] = useState<Student["purchases"][number] | null>(null);
+  const [removeBusy, setRemoveBusy] = useState(false);
+  const [removeError, setRemoveError] = useState<string | null>(null);
 
   async function apply() {
     if (!action) return;
@@ -148,7 +151,7 @@ export function StudentDetail() {
                 <Card className="py-8 text-center text-sm text-muted">No purchases yet.</Card>
               ) : (
                 <Table>
-                  <thead><tr><Th>Module</Th><Th>Bought</Th><Th>Access until</Th></tr></thead>
+                  <thead><tr><Th>Module</Th><Th>Bought</Th><Th>Access until</Th><Th><span className="sr-only">Actions</span></Th></tr></thead>
                   <tbody>
                     {student.purchases.map((p) => (
                       <tr key={p.id}>
@@ -158,12 +161,52 @@ export function StudentDetail() {
                           {formatDate(p.expiresAt)}{" "}
                           {new Date(p.expiresAt) < new Date() && <Badge tone="neutral">Expired</Badge>}
                         </Td>
+                        <Td className="text-right">
+                          <Button variant="ghost-danger" size="sm" onClick={() => setRemoving(p)}>
+                            Remove access
+                          </Button>
+                        </Td>
                       </tr>
                     ))}
                   </tbody>
                 </Table>
               )}
             </section>
+
+            <ConfirmDialog
+              open={removing !== null}
+              title="Remove access to this module?"
+              message={
+                <>
+                  <strong className="text-ink">{fullName(student)}</strong> will no longer be able to open{" "}
+                  <strong className="text-ink">{removing?.module?.title ?? "this module"}</strong>, and their progress in it is
+                  cleared. Their order and payment records stay. If they paid, refund them in Paystack separately.
+                </>
+              }
+              confirmLabel="Remove access"
+              danger
+              busy={removeBusy}
+              error={removeError}
+              onConfirm={async () => {
+                if (!removing) return;
+                setRemoveBusy(true);
+                setRemoveError(null);
+                try {
+                  await api(`/admin/students/${student.id}/purchases/${removing.id}`, { method: "DELETE" });
+                  toast.success("Access removed.");
+                  setRemoving(null);
+                  reload();
+                } catch (err) {
+                  setRemoveError(err instanceof ApiError ? err.message : "Couldn't remove access. Please try again.");
+                } finally {
+                  setRemoveBusy(false);
+                }
+              }}
+              onClose={() => {
+                setRemoving(null);
+                setRemoveError(null);
+              }}
+            />
 
             <section>
               <h2 className="mb-3 font-display text-lg font-semibold text-ink">Orders</h2>
