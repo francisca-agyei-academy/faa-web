@@ -12,6 +12,7 @@ import { useApiQuery } from "@/hooks/useApiQuery";
 import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { ConfirmDialog, QueryBoundary } from "../ui";
+import { LessonImporter } from "./LessonImporter";
 
 interface AdminLesson {
   id: string;
@@ -31,6 +32,7 @@ export function LessonManager() {
   const { moduleId } = useParams<{ moduleId: string }>();
   const { data, loading, error, reload } = useApiQuery<LessonsResponse>(`/admin/modules/${moduleId}/lessons`);
   const [editing, setEditing] = useState<AdminLesson | "new" | null>(null);
+  const [importing, setImporting] = useState(false);
   const [deleting, setDeleting] = useState<AdminLesson | null>(null);
   const [busy, setBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -60,6 +62,19 @@ export function LessonManager() {
     }
   }
 
+  if (importing) {
+    return (
+      <LessonImporter
+        moduleId={moduleId}
+        existingCount={data?.lessons.length ?? 0}
+        onDone={(imported) => {
+          setImporting(false);
+          if (imported) reload();
+        }}
+      />
+    );
+  }
+
   if (editing !== null) {
     return (
       <LessonForm
@@ -84,13 +99,21 @@ export function LessonManager() {
             <PageHeader
               title={data.module.title}
               description="Lessons students read in this module, in order. Only students with active access can open them."
-              action={<Button onClick={() => setEditing("new")}>Add lesson</Button>}
+              action={
+                <div className="flex flex-wrap gap-2">
+                  <Button variant="secondary" onClick={() => setImporting(true)}>
+                    Import from Word or PDF
+                  </Button>
+                  <Button onClick={() => setEditing("new")}>Add lesson</Button>
+                </div>
+              }
             />
           </div>
           <Card className="p-0">
             {data.lessons.length === 0 ? (
               <p className="px-6 py-10 text-center text-sm text-muted">
-                No lessons yet. Students see the module outline until you add some.
+                No lessons yet. Students see the module outline until you add some. The quickest way is to import the
+                module&apos;s Word or PDF file.
               </p>
             ) : (
               <ol className="divide-y divide-line">
