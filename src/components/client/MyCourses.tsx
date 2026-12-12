@@ -42,7 +42,12 @@ export function MyCourses() {
                         {course.title}
                       </Link>
                     )}
-                    <h2 className="mt-1 font-display text-lg font-semibold text-ink">{mod.title}</h2>
+                    {p.position !== null && p.position !== undefined && (
+                      <span className="mt-2 inline-flex self-start rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">
+                        Module {p.position}
+                      </span>
+                    )}
+                    <h2 className="mt-1.5 font-display text-lg font-semibold text-ink">{mod.title}</h2>
                     <p
                       className={cn(
                         "mt-3 inline-flex items-center gap-1.5 text-sm",

@@ -41,6 +41,8 @@ export interface MyPurchase {
   isActive: boolean;
   /** The module's card on its course page (/courses/slug#module-N), to buy it again */
   renewPath: string;
+  /** The module's number in its course, e.g. 2 for "Module 2"; null if the module is hidden */
+  position: number | null;
   /** Lessons on the site and how many of them the student has completed */
   progress: { total: number; completed: number };
   module: {
